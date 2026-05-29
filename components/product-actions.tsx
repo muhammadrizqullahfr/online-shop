@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/alert-dialog'
 import { useCart } from '@/lib/store/cart'
 import { useAuth } from '@/lib/store/auth'
+import { productService } from '@/services/productService'
 import type { Product, Variant } from '@/lib/types'
 import { cn, formatPrice } from '@/lib/utils'
 
@@ -39,6 +40,16 @@ export function ProductActions({ product }: ProductActionsProps) {
   const [selectedVariants, setSelectedVariants] = useState<Record<string, Variant>>({})
   const [error, setError] = useState<string | null>(null)
   const [showLoginDialog, setShowLoginDialog] = useState(false)
+
+  // Track product view interaction on mount
+  useEffect(() => {
+    if (user && product?.id) {
+      const userIdNum = parseInt(user.id, 10)
+      if (!isNaN(userIdNum)) {
+        productService.trackInteraction(userIdNum, product.id, 'view').catch(console.error)
+      }
+    }
+  }, [user, product?.id])
 
   // Group variants by type
   const variantGroups = product.variants?.reduce((acc, variant) => {

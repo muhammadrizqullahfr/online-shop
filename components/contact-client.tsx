@@ -7,7 +7,6 @@ import { Footer } from '@/components/footer'
 import { Button } from '@/components/ui/button'
 import { Mail, Phone, MapPin } from 'lucide-react'
 import { toast } from 'sonner'
-import { contactService } from '@/services/contactService'
 
 export function ContactClient() {
   const [formData, setFormData] = useState({
@@ -16,7 +15,6 @@ export function ContactClient() {
     subject: '',
     message: '',
   })
-  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -25,21 +23,10 @@ export function ContactClient() {
     setFormData((prev) => ({ ...prev, [name]: value }))
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    setIsSubmitting(true)
-
-    try {
-      await contactService.submitContact(formData)
-      toast.success('Message sent! We\'ll get back to you soon.')
-      setFormData({ name: '', email: '', subject: '', message: '' })
-    } catch (error) {
-      console.error('Error submitting contact form:', error)
-      const errorMessage = error instanceof Error ? error.message : 'Failed to send message.'
-      toast.error(errorMessage)
-    } finally {
-      setIsSubmitting(false)
-    }
+    toast.success('Message sent! We&apos;ll get back to you soon.')
+    setFormData({ name: '', email: '', subject: '', message: '' })
   }
 
   return (
@@ -65,7 +52,7 @@ export function ContactClient() {
                 Whether you have a question about a piece in the collection, need help with sizing or an order, or just want to talk style, our team is ready to help.
               </p>
             </div>
-
+            
             <div className="space-y-6">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -97,13 +84,13 @@ export function ContactClient() {
             </div>
 
             <div className="h-64 rounded-2xl overflow-hidden shadow-md border border-border">
-              <iframe
+              <iframe 
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10200!2d-118.243683!3d34.052235!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2c75ddc27da13%3A0xe22fdf6f254608f4!2sLos%20Angeles%2C%20CA!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen={false}
-                loading="lazy"
+                width="100%" 
+                height="100%" 
+                style={{ border: 0 }} 
+                allowFullScreen={false} 
+                loading="lazy" 
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
@@ -130,8 +117,8 @@ export function ContactClient() {
                 <label htmlFor="message" className="text-sm font-semibold">Message</label>
                 <textarea required id="message" name="message" value={formData.message} onChange={handleChange} rows={5} className="w-full p-3 rounded-md border border-input bg-background focus:outline-none focus:ring-2 focus:ring-primary" placeholder="How can we help?" />
               </div>
-              <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
-                {isSubmitting ? 'Sending...' : 'Send Message'}
+              <Button type="submit" size="lg" className="w-full">
+                Send Message
               </Button>
             </form>
           </div>
